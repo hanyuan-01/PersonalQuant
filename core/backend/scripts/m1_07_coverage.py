@@ -1,7 +1,7 @@
 # ruff: noqa: RUF001
 """M1-07 historical coverage collector and offline audit generator.
 
-Usage (from ``02_核心源码/backend``)::
+Usage (from ``core/backend``)::
 
     uv run python scripts/m1_07_coverage.py collect \
         --evidence-root ..\..\07_测试验收\_evidence\m1_07 \

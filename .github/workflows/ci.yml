@@ -13,7 +13,7 @@ jobs:
       PYTHONIOENCODING: 'utf-8'
     defaults:
       run:
-        working-directory: '02_核心源码/backend'
+        working-directory: 'core/backend'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,14 +28,14 @@ jobs:
     runs-on: windows-latest
     defaults:
       run:
-        working-directory: '02_核心源码/frontend'
+        working-directory: 'core/frontend'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: '02_核心源码/frontend/package-lock.json'
+          cache-dependency-path: 'core/frontend/package-lock.json'
       - run: npm.cmd ci
       - run: npm.cmd run typecheck
       - run: npm.cmd test

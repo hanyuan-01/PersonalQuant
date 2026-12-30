@@ -12,7 +12,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 def project_root() -> Path:
-    """Repository root: .../02_核心源码/backend/src/personal_quant/config.py -> parents[4]."""
+    """Repository root: .../core/backend/src/personal_quant/config.py -> parents[4]."""
     return Path(__file__).resolve().parents[4]
 
 

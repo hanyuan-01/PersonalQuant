@@ -39,14 +39,14 @@ flowchart LR
 需要 Git、uv、Python 3.11.5–3.11.x、Node.js 22.12+。从仓库根目录执行：
 
 ```powershell
-cd '02_核心源码/backend'
+cd 'core/backend'
 $env:PYTHONUTF8 = "1"
 uv sync --locked --python 3.11
 cd ../frontend
 npm.cmd ci
 ```
 
-由于仓库含中文目录名，每个运行 Python 或 uv 的 PowerShell 终端都需先设置 `$env:PYTHONUTF8 = "1"`。另开三个终端，在 `02_核心源码/backend` 分别运行 `uv run --locked quant-worker`、`uv run --locked quant-api`，在 `02_核心源码/frontend` 运行 `npm.cmd run dev`。打开 http://127.0.0.1:5173/。Worker 初始化本地数据库。
+Windows 建议克隆至纯 ASCII 路径（如 `C:\dev\PersonalQuant`）；每个运行 Python 或 uv 的 PowerShell 终端先设置 `$env:PYTHONUTF8 = "1"`。另开三个终端，在 `core/backend` 分别运行 `uv run --locked quant-worker`、`uv run --locked quant-api`，在 `core/frontend` 运行 `npm.cmd run dev`。打开 http://127.0.0.1:5173/。Worker 初始化本地数据库。
 
 在额外的后端终端运行无需行情账户的合成演示：
 

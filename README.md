@@ -57,10 +57,10 @@ Commands are accepted asynchronously with request IDs, claimed from disk, and co
 
 Prerequisites: Git, [uv](https://docs.astral.sh/uv/), Python 3.11.5–3.11.x, and Node.js 22.12+ with npm. Use a local, trusted workstation. No paid feed, token or account is required for the synthetic demo.
 
-Because the repository contains non-ASCII directory names, set `$env:PYTHONUTF8 = "1"` in every PowerShell terminal running Python or uv to enable UTF-8 mode on Windows. From the repository root, install the locked dependencies:
+On Windows, clone into an ASCII-only path (for example, `C:\dev\PersonalQuant`) to avoid Python 3.11 editable-install encoding issues. Set `$env:PYTHONUTF8 = "1"` for each Python/uv terminal. From the repository root, install the locked dependencies:
 
 ```powershell
-cd '02_核心源码/backend'
+cd 'core/backend'
 uv sync --locked --python 3.11
 cd ../frontend
 npm.cmd ci
@@ -70,19 +70,19 @@ Open three terminals at the repository root:
 
 ```powershell
 # Terminal 1: initializes the local state database
-cd '02_核心源码/backend'
+cd 'core/backend'
 uv run --locked quant-worker
 ```
 
 ```powershell
 # Terminal 2: API (binds to loopback by default)
-cd '02_核心源码/backend'
+cd 'core/backend'
 uv run --locked quant-api
 ```
 
 ```powershell
 # Terminal 3: web console
-cd '02_核心源码/frontend'
+cd 'core/frontend'
 npm.cmd run dev
 ```
 
@@ -111,7 +111,7 @@ Invoke-RestMethod 'http://127.0.0.1:8000/api/v1/strategy-runs?limit=10'
 ## Layout
 
 ```text
-02_核心源码/
+core/
   backend/             Python package, locked dependencies and tests
     src/personal_quant/
       marketdata/      Data adapters, validation, storage and coverage
@@ -123,14 +123,14 @@ config/default.toml    Local configuration
 docs/                  Release documentation
 ```
 
-The initial public snapshot retains the core directory names to preserve the tested source layout. It intentionally omits internal development history, review packages, local databases and downloaded provider evidence.
+The public main branch uses the ASCII `core/` directory for reliable Python 3.11 editable installation on Windows; the initial alpha tag retains the original layout. It intentionally omits internal development history, review packages, local databases and downloaded provider evidence.
 
 See [third-party dependency and data notes](docs/THIRD_PARTY.md). An actual console screenshot will be added only after a successful live browser capture.
 
 ## Quality checks
 
 ```powershell
-cd '02_核心源码/backend'
+cd 'core/backend'
 uv run --locked pytest
 uv run --locked ruff check src tests
 uv run --locked mypy src

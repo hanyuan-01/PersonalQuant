@@ -979,8 +979,8 @@ def build_audit(evidence_dir: Path) -> dict[str, Any]:
             ),
             "sample_only": True,
             "collected_at": _s(index, "collected_at"),
-            "collector": "02_核心源码/backend/scripts/m1_07_coverage.py",
-            "validator": "02_核心源码/backend/src/personal_quant/marketdata/coverage_evidence.py",
+            "collector": "core/backend/scripts/m1_07_coverage.py",
+            "validator": "core/backend/src/personal_quant/marketdata/coverage_evidence.py",
         },
         "items": items,
     }
@@ -1072,14 +1072,14 @@ def render_markdown(audit: dict[str, Any]) -> str:
         "- 覆盖审计 JSON：[coverage_audit.json](../07_测试验收/_evidence/m1_07/coverage_audit.json)",
         "- 原始响应/Meta/SHA-256 索引：[index.json](../07_测试验收/_evidence/m1_07/index.json)",
         "- 数据源调查：[M1_07_DATA_SOURCE_SURVEY.md](M1_07_DATA_SOURCE_SURVEY.md)",
-        "- 采集脚本：`02_核心源码/backend/scripts/m1_07_coverage.py`（`collect` 联网采小样本；"
+        "- 采集脚本：`core/backend/scripts/m1_07_coverage.py`（`collect` 联网采小样本；"
         "`audit` 只读原始证据复算，不访问网络）",
-        "- 校验与生成代码：`02_核心源码/backend/src/personal_quant/marketdata/coverage_evidence.py`；"
-        "测试：`02_核心源码/backend/tests/test_coverage_evidence.py`",
+        "- 校验与生成代码：`core/backend/src/personal_quant/marketdata/coverage_evidence.py`；"
+        "测试：`core/backend/tests/test_coverage_evidence.py`",
         "- 原始证据目录：`07_测试验收/_evidence/m1_07/raw/`；每条文件的来源 URL、采集时间、记录数与 "
         "SHA-256 在索引中，审计器会逐一验证存在性、大小与哈希。",
         "",
-        "### 复现命令（在 `02_核心源码/backend` 执行）",
+        "### 复现命令（在 `core/backend` 执行）",
         "",
         "```powershell",
         "# 只读复算（离线，校验原始文件 SHA-256 并重建 JSON/MD）",
