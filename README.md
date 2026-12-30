@@ -57,7 +57,7 @@ Commands are accepted asynchronously with request IDs, claimed from disk, and co
 
 Prerequisites: Git, [uv](https://docs.astral.sh/uv/), Python 3.11.5–3.11.x, and Node.js 22.12+ with npm. Use a local, trusted workstation. No paid feed, token or account is required for the synthetic demo.
 
-From the repository root, install the locked dependencies:
+Because the repository contains non-ASCII directory names, set `$env:PYTHONUTF8 = "1"` in every PowerShell terminal running Python or uv to enable UTF-8 mode on Windows. From the repository root, install the locked dependencies:
 
 ```powershell
 cd '02_核心源码/backend'

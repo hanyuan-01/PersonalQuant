@@ -40,12 +40,13 @@ flowchart LR
 
 ```powershell
 cd '02_核心源码/backend'
+$env:PYTHONUTF8 = "1"
 uv sync --locked --python 3.11
 cd ../frontend
 npm.cmd ci
 ```
 
-另开三个终端，在 `02_核心源码/backend` 分别运行 `uv run --locked quant-worker`、`uv run --locked quant-api`，在 `02_核心源码/frontend` 运行 `npm.cmd run dev`。打开 http://127.0.0.1:5173/。Worker 初始化本地数据库。
+由于仓库含中文目录名，每个运行 Python 或 uv 的 PowerShell 终端都需先设置 `$env:PYTHONUTF8 = "1"`。另开三个终端，在 `02_核心源码/backend` 分别运行 `uv run --locked quant-worker`、`uv run --locked quant-api`，在 `02_核心源码/frontend` 运行 `npm.cmd run dev`。打开 http://127.0.0.1:5173/。Worker 初始化本地数据库。
 
 在额外的后端终端运行无需行情账户的合成演示：
 
