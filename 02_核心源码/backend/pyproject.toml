@@ -1,0 +1,78 @@
+[project]
+name = "personal-quant"
+version = "0.1.0"
+description = "Personal Quant — local-first AI quantitative research and paper-trading platform (M0 baseline)"
+readme = "README.md"
+requires-python = ">=3.11.5,<3.12"  # AKShare 1.20.88 requires Python >= 3.11.5
+dependencies = [
+    "akshare==1.20.88",
+    "alembic>=1.14,<2",
+    "baostock==0.9.4",
+    "duckdb>=1.1,<2",
+    "fastapi>=0.115,<1",
+    "numpy>=2.0,<3",
+    "pandas>=2.2,<4",
+    "pyarrow>=18,<30",
+    "pydantic>=2.10,<3",
+    "pydantic-settings>=2.7,<3",
+    "sqlalchemy>=2.0,<3",
+    "uvicorn>=0.34,<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28,<1",
+    "mypy>=1.14,<2",
+    "pandas-stubs>=2.2,<3",
+    "pytest>=8.3,<10",
+    "pytest-cov>=6,<8",
+    "ruff>=0.9,<1",
+]
+
+[project.scripts]
+quant = "personal_quant.cli:main"
+quant-api = "personal_quant.cli:api_main"
+quant-worker = "personal_quant.cli:worker_main"
+quant-compute = "personal_quant.compute:main"
+quant-backup = "personal_quant.backup:main"
+quant-data = "personal_quant.data_cli:main"
+quant-strategy = "personal_quant.strategy_cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/personal_quant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -m 'not network'"
+markers = [
+    "network: tests that call public market-data providers over the network",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501", "SIM105"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/personal_quant/api.py" = ["B008"]
+"src/personal_quant/worker.py" = ["B023"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+no_implicit_optional = true
+exclude = ["src/personal_quant/_alembic"]
+
+[tool.coverage.run]
+source = ["personal_quant"]

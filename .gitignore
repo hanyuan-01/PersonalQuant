@@ -1,0 +1,144 @@
+# ============================================================
+# Personal Quant — 仓库忽略规则
+# 原则：密钥/账号/密码/大型原始行情/缓存/构建产物绝不入库
+# ============================================================
+
+# --- 密钥与本地配置（只提交 *.example） ---
+.env
+.env.*
+!.env.example
+*.secret
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+**/secrets/
+**/config.local.*
+**/*.local.toml
+**/*.local.yaml
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.eggs/
+build/
+**/dist/
+*.whl
+
+# --- Node / 前端 ---
+node_modules/
+.vite/
+*.tsbuildinfo
+frontend/dist/
+**/coverage/
+playwright-report/
+test-results/
+
+# --- 日志、临时文件、缓存（大型数据集缓存不入库） ---
+logs/
+runtime/
+*.log
+*.log.[0-9]*
+tmp/
+*.tmp
+.cache/
+**/.cache/
+
+# --- 行情与数据资产（原始 / 处理 / 特征 / 导出 一律不入库） ---
+03_行情数据/raw/**
+03_行情数据/processed/**
+03_行情数据/features/**
+03_行情数据/exports/**
+03_行情数据/staging/**
+!03_行情数据/**/.gitkeep
+
+# --- 本地数据库文件（结构化运行数据不入库） ---
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-wal
+*.db-shm
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+
+# --- 回测产物、模型、报告（大文件） ---
+**/artifacts/
+**/runs/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.joblib
+*.pkl
+*.pickle
+*.h5
+*.parquet
+*.feather
+*.arrow
+*.binlog
+
+# --- 备份与发布包（只保留 README 说明） ---
+09_备份发布/**
+!09_备份发布/README.md
+!09_备份发布/.gitkeep
+
+# --- 历史验收包（不提交） ---
+M0_GPT_REVIEW*.zip
+M0_GPT_REVIEW*.sha256
+M0_*_review.patch
+M1_GPT_REVIEW*.zip
+M1_GPT_REVIEW*.sha256
+M1_*_review.patch
+M2_GPT_REVIEW*.zip
+M2_GPT_REVIEW*.sha256
+M2_*_review.patch
+*_incremental.patch
+*_incremental.patch.gz
+*.zip
+*.7z
+*.tar.gz
+*.sha256
+07_测试验收/
+09_备份发布/
+01_技术调研/_evidence/
+**/.uv-cache/
+**/.uv-sync.log
+**/.npm/
+**/raw/
+**/processed/
+**/features/
+**/exports/
+**/staging/
+*.csv
+*.jsonl
+*.xlsx
+*.xls
+*.sqlite3-*
+*.db-journal
+*.sqlite-journal
+*.pid
+*.bak
+*.pfx
+
+# --- 操作系统 / IDE ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~

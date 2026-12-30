@@ -1,0 +1,33 @@
+# Personal Quant 默认配置模板（可入库；不含任何密钥）
+version = 1
+
+[app]
+name = "personal-quant"
+environment = "m0"
+prototype_api_enabled = true
+
+[api]
+host = "127.0.0.1"
+port = 8000
+
+[paths]
+db = "runtime/personal_quant.sqlite3"
+runtime_dir = "runtime"
+log_dir = "logs"
+data_dir = "03_行情数据"
+
+[worker]
+watch_interval_ms = 20
+loop_sleep_ms = 10
+busy_timeout_ms = 5000
+max_retries = 5
+retry_base_ms = 50
+jobs_lease_seconds = 30
+
+[compute]
+cancel_grace_ms = 1000
+compute_poll_ms = 20
+max_concurrent = 2
+
+[logging]
+level = "INFO"
